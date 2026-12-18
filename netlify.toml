@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/process"
+  to = "/.netlify/functions/process"
+  status = 200
+

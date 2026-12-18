@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Watermark Remover</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mut:#6b7280;--pri:#4f46e5;--bd:#e5e7eb}
+    @media(prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b24;--tx:#e8eaf0;--mut:#9aa1b2;--bd:#2a2f3c}}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);display:flex;justify-content:center;padding:32px 16px}
+    .card{width:100%;max-width:560px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:28px}
+    h1{margin:0 0 4px;font-size:22px}p.s{margin:0 0 20px;color:var(--mut);font-size:14px}
+    #drop{border:2px dashed var(--bd);border-radius:12px;padding:36px 16px;text-align:center;cursor:pointer;transition:.15s}
+    #drop.over{border-color:var(--pri);background:rgba(79,70,229,.06)}
+    #drop b{display:block;margin-bottom:4px}#fn{color:var(--pri);font-size:14px;margin-top:8px;word-break:break-all}
+    .row{margin-top:18px}label{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+    input[type=range]{width:100%}select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+    button{margin-top:22px;width:100%;padding:13px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+    button:disabled{opacity:.5;cursor:not-allowed}#st{margin-top:14px;font-size:14px;min-height:20px;color:var(--mut)}
+    .ok{color:#16a34a!important}.er{color:#dc2626!important}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Watermark Remover</h1>
+    <p class="s">Upload a ZIP of images. Netlify deployment supports uploads up to 5 MB.</p>
+    <div id="drop"><b>Drop your .zip here or click to choose</b><span style="color:var(--mut);font-size:13px">JPG, PNG, WEBP, BMP, TIFF, GIF</span><div id="fn"></div></div>
+    <input id="file" type="file" accept=".zip" hidden>
+    <div class="row">
+      <label>Mode</label>
+      <select id="mode"><option value="gemini" selected>Gemini AI sparkle (auto)</option><option value="smart">Smart (only watermark pixels)</option><option value="box">Box (fill whole corner area)</option></select>
+    </div>
+    <button id="go" disabled>Remove watermark</button>
+    <div id="st"></div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
